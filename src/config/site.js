@@ -10,6 +10,9 @@ const site = {
   // Country code + number, digits only.
   whatsappNumber: "918431287925",
 
+  // Shown in the header and footer. Tapping it starts a call.
+  phone: "+91 84312 87925",
+
   // Shipping in rupees, charged once per order (0 = free).
   // null = "confirmed on WhatsApp".
   shippingFee: null,

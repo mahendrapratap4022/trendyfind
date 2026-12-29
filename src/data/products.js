@@ -3,6 +3,8 @@
 // message disappears by itself once the first kurti is added.
 //
 // Photos and prices come from @trendyfindco on Instagram.
+// To mark a product as sold out, add `soldOut: true`. Remove it to sell again.
+//
 // A product with one size shows it as text. With several sizes, the product
 // page shows a size picker (useful for kurtis).
 
@@ -39,7 +41,7 @@ const tote = (slug, name, description, extra = {}) => ({
 });
 
 const products = [
-  jacket("marigold-hare", "Marigold Hare", "Rust velvet with a pair of green hares, leafy branches and marigold flowers. Striped lining shows at the turned-back cuffs.", { featured: true }),
+  jacket("marigold-hare", "Marigold Hare", "Rust velvet with a pair of green hares, leafy branches and marigold flowers. Striped lining shows at the turned-back cuffs.", { featured: true, soldOut: true }),
   jacket("coral-reef", "Coral Reef", "Deep green velvet with red coral branches climbing from a yellow hem. Red striped lining at the cuffs.", { featured: true }),
   jacket("camel-caravan", "Camel Caravan", "Bottle green velvet with blue camels, sun medallions and small flowers in pink, yellow and turquoise.", { featured: true }),
   jacket("blue-bloom", "Blue Bloom", "Cream base with large flowers in navy and turquoise, and curling olive vines down both fronts.", { featured: true }),
@@ -63,6 +65,9 @@ const products = [
   tote("olive-leopard", "Olive Leopard", "Pale leopards on olive green. Flap pocket in front and a bottle holder on the side.", { sizes: TOTE_WITH_BOTTLE_HOLDER }),
   tote("red-leopard", "Red Leopard", "Red animal print on a warm cream base. Flap pocket in front and a bottle holder on the side.", { sizes: TOTE_WITH_BOTTLE_HOLDER }),
 ];
+
+// Sold-out pieces go to the end of every list.
+products.sort((a, b) => Boolean(a.soldOut) - Boolean(b.soldOut));
 
 export const categories = [
   { key: "jackets", label: "Jackets" },

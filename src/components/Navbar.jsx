@@ -4,6 +4,9 @@ import { FiShoppingBag, FiMenu, FiX, FiInstagram } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
 import { categories } from "../data/products";
 import site from "../config/site";
+import PhoneLink from "./PhoneLink";
+import { FaWhatsapp } from "react-icons/fa";
+import { messages, whatsappLink } from "../lib/whatsapp";
 
 const links = [
   { to: "/shop", label: "Shop all" },
@@ -24,6 +27,19 @@ export default function Navbar() {
           Setup note, hidden on the live site: add your WhatsApp number in src/config/site.js
         </p>
       )}
+      <div className="bg-brand text-white">
+        <div className="wrap flex items-center justify-between sm:justify-end sm:gap-6">
+          <PhoneLink className="h-11 text-sm font-medium" />
+          <a
+            href={whatsappLink(messages.general())}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 h-8 px-3 bg-[#25D366] text-ink text-sm font-semibold hover:bg-[#1ebe5b] transition-colors"
+          >
+            <FaWhatsapp size={17} aria-hidden="true" /> WhatsApp
+          </a>
+        </div>
+      </div>
       <div className="wrap flex items-center justify-between h-16 sm:h-20">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <img src="/logo.jpg" alt="" className="w-11 h-11 sm:w-12 sm:h-12" />

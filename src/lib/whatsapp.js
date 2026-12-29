@@ -9,7 +9,7 @@ const productLink = (id) => `${site.url}/product/${id}`;
 
 export const messages = {
   general: () =>
-    `Hi ${site.name}! 👋 I found you through your website and would like to know more about your jackets and bags.`,
+    `Hi ${site.name}! 👋 I found you through your website and would like to know more about your products.`,
 
   product: (product, size) =>
     [
@@ -24,6 +24,9 @@ export const messages = {
     ]
       .filter((line, i, all) => line || all[i - 1])
       .join("\n"),
+
+  restock: (product) =>
+    `Hi ${site.name}! I love the *${product.name}*, but it's sold out. Will it be back?\n${productLink(product.id)}`,
 
   fitHelp: () => `Hi ${site.name}! Will your free size jackets fit me? My usual size is: `,
 

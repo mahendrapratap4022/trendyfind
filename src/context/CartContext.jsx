@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import products from "../data/products";
 
 const CartContext = createContext(null);
 const STORAGE_KEY = "trendyfind_cart_v2";
@@ -6,7 +7,9 @@ const STORAGE_KEY = "trendyfind_cart_v2";
 function loadCart() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    const saved = raw ? JSON.parse(raw) : [];
+    // Drop anything that sold out or was removed since the last visit.
+    return saved.filter((i) => products.some((p) => p.id === i.productId && !p.soldOut));
   } catch {
     return [];
   }

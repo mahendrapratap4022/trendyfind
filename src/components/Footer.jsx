@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { categories } from "../data/products";
 import { messages, whatsappLink } from "../lib/whatsapp";
 import site from "../config/site";
+import PhoneLink from "./PhoneLink";
+import WhatsAppButton from "./WhatsAppButton";
 
 export default function Footer() {
   return (
@@ -10,6 +12,10 @@ export default function Footer() {
         <div>
           <p className="font-display text-3xl">{site.name}</p>
           <p className="mt-2 max-w-xs">Embroidered jackets and printed bags, picked piece by piece.</p>
+          <div className="mt-6 flex flex-col items-start gap-5">
+            <PhoneLink className="text-lg font-medium" />
+            <WhatsAppButton />
+          </div>
         </div>
         <ul className="space-y-2.5">
           {categories.map((c) => (

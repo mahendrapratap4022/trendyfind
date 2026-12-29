@@ -80,23 +80,31 @@ export default function ProductDetail() {
                   </button>
                 ))}
               </div>
-              {sizeError && <p role="alert" className="text-brand mt-2">Choose a size first.</p>}
+              {sizeError && <p role="alert" className="text-error mt-2">Choose a size first.</p>}
             </fieldset>
           )}
 
-          <div className="flex gap-3 mt-8">
-            <div className="flex items-center border border-[#8f8285]">
-              <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid place-items-center w-11 h-12 hover:text-brand" aria-label="Decrease quantity">
-                <FiMinus size={14} />
-              </button>
-              <span className="w-6 text-center" aria-live="polite">{qty}</span>
-              <button onClick={() => setQty((q) => q + 1)} className="grid place-items-center w-11 h-12 hover:text-brand" aria-label="Increase quantity">
-                <FiPlus size={14} />
-              </button>
+          {product.soldOut ? (
+            <p className="mt-8 bg-mist px-5 py-4 font-semibold text-center">Sold out</p>
+          ) : (
+            <div className="flex gap-3 mt-8">
+              <div className="flex items-center border border-[#8f8285]">
+                <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid place-items-center w-11 h-12 hover:text-brand" aria-label="Decrease quantity">
+                  <FiMinus size={14} />
+                </button>
+                <span className="w-6 text-center" aria-live="polite">{qty}</span>
+                <button onClick={() => setQty((q) => q + 1)} className="grid place-items-center w-11 h-12 hover:text-brand" aria-label="Increase quantity">
+                  <FiPlus size={14} />
+                </button>
+              </div>
+              <button onClick={handleAdd} className="btn-primary flex-1">Add to bag</button>
             </div>
-            <button onClick={handleAdd} className="btn-primary flex-1">Add to bag</button>
-          </div>
-          <WhatsAppButton message={messages.product(product, size)} label="Ask about this on WhatsApp" className="w-full mt-3" />
+          )}
+          <WhatsAppButton
+            message={product.soldOut ? messages.restock(product) : messages.product(product, size)}
+            label={product.soldOut ? "Ask if it's coming back" : "Ask about this on WhatsApp"}
+            className="w-full mt-3"
+          />
         </div>
       </div>
 

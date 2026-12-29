@@ -4,7 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: { DEFAULT: "#D80000", dark: "#A80000" }, // logo red
+        brand: { DEFAULT: "#9E1530", dark: "#7A0F24" }, // ruby, the main theme colour
+        error: "#C00000",
         ink: "#1C1416",
         mute: "#6B5F62",
         line: "#E4DEDF",

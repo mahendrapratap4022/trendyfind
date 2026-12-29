@@ -72,7 +72,7 @@ export default function Checkout() {
         items: items.map((i) => `${i.name} ${i.size} x${i.quantity}`).join(", ").slice(0, 250),
         address: `${form.address} - ${form.pincode}`.slice(0, 250),
       },
-      theme: { color: "#D80000" },
+      theme: { color: "#9E1530" },
       handler: ({ razorpay_payment_id: paymentId }) => {
         const message = messages.order({ items, form, subtotal, paymentId });
         navigate("/order-confirmed", { state: { paymentId, message } });
@@ -121,14 +121,14 @@ export default function Checkout() {
                     aria-describedby={errors[name] ? `${name}-error` : undefined}
                     className={`field ${name === "pincode" ? "sm:!w-48" : ""}`}
                   />
-                  {errors[name] && <p id={`${name}-error`} className="text-brand mt-1.5">{errors[name]}</p>}
+                  {errors[name] && <p id={`${name}-error`} className="text-error mt-1.5">{errors[name]}</p>}
                 </div>
               );
             })}
           </div>
 
           <div className="mt-8 space-y-3">
-            {payError && <p role="alert" className="text-brand">{payError}</p>}
+            {payError && <p role="alert" className="text-error">{payError}</p>}
             {onlinePaymentReady && (
               <button type="button" onClick={payOnline} disabled={paying} className="btn-primary w-full">
                 <FiLock size={16} /> {paying ? "Loading…" : `Pay ${rupees(total)} online`}
