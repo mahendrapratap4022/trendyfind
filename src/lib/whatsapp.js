@@ -25,7 +25,7 @@ export const messages = {
       .filter((line, i, all) => line || all[i - 1])
       .join("\n"),
 
-  sizeHelp: () => `Hi ${site.name}! I need help choosing the right jacket size.`,
+  fitHelp: () => `Hi ${site.name}! Will your free size jackets fit me? My usual size is: `,
 
   kurtis: () => `Hi ${site.name}! 🌸 Please tell me when your kurtis launch.`,
 

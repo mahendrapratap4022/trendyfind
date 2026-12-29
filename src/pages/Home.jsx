@@ -64,10 +64,10 @@ export default function Home() {
       <section className="bg-mist">
         <div className="wrap py-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <h2 className="font-display text-3xl">Not sure of your size?</h2>
-            <p className="mt-2 text-mute max-w-lg">Send us your usual size or measurements and we'll help you choose.</p>
+            <h2 className="font-display text-3xl">Will it fit you?</h2>
+            <p className="mt-2 text-mute max-w-lg">Our jackets are free size. Send us your usual size or measurements and we'll tell you how they fit.</p>
           </div>
-          <WhatsAppButton message={messages.sizeHelp()} label="Ask on WhatsApp" className="shrink-0" />
+          <WhatsAppButton message={messages.fitHelp()} label="Ask on WhatsApp" className="shrink-0" />
         </div>
       </section>
 

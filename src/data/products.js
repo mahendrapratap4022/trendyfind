@@ -3,11 +3,12 @@
 // message disappears by itself once the first kurti is added.
 //
 // Photos and prices come from @trendyfindco on Instagram.
-// TODO: check the sizes. Instagram doesn't list jacket sizes, and only says
-// the totes come in "2 sizes".
+// A product with one size shows it as text. With several sizes, the product
+// page shows a size picker (useful for kurtis).
 
-const JACKET_SIZES = ["S", "M", "L", "XL"];
-const TOTE_SIZES = ["Medium", "Large"];
+const FREE_SIZE = ["Free size"];
+const TOTE_WITH_BOTTLE_HOLDER = ["15 x 15 inches"];
+const TOTE_WITHOUT_BOTTLE_HOLDER = ["18 x 18 inches"];
 
 const jacket = (slug, name, description, extra = {}) => ({
   id: `${slug}-jacket`,
@@ -17,7 +18,7 @@ const jacket = (slug, name, description, extra = {}) => ({
   description,
   mrp: 3500, // shown crossed out; remove to hide
   price: 2500,
-  sizes: JACKET_SIZES,
+  sizes: FREE_SIZE,
   images: [`/products/${slug}-jacket.webp`, `/products/${slug}-jacket-detail.webp`],
   swatch: `/products/${slug}-jacket-swatch.webp`,
   ...extra,
@@ -31,7 +32,7 @@ const tote = (slug, name, description, extra = {}) => ({
   description,
   mrp: 1200, // shown crossed out; remove to hide
   price: 800,
-  sizes: TOTE_SIZES,
+  sizes: TOTE_WITHOUT_BOTTLE_HOLDER,
   images: [`/products/${slug}-tote.webp`, `/products/${slug}-tote-detail.webp`],
   swatch: `/products/${slug}-tote-swatch.webp`,
   ...extra,
@@ -50,17 +51,17 @@ const products = [
   jacket("sky-garden", "Sky Garden", "Sky blue base with a garden of rust flowers and green ferns, thickest at the sleeves and hem."),
   jacket("sunburst", "Sunburst", "Off-white base with one bold red sun on each side and vines in yellow and green."),
 
-  tote("jungle-safari", "Jungle Safari", "Bright orange quilted tote with cheetahs, birds and palms. Flap pocket in front and a side pocket for your bottle.", { featured: true }),
-  tote("mango-stripe", "Mango Stripe", "Pink and white stripes with ripe mangoes. Flap pocket in front and a side pocket for your bottle.", { featured: true }),
+  tote("jungle-safari", "Jungle Safari", "Bright orange quilted tote with cheetahs, birds and palms. Flap pocket in front and a bottle holder on the side.", { featured: true, sizes: TOTE_WITH_BOTTLE_HOLDER }),
+  tote("mango-stripe", "Mango Stripe", "Pink and white stripes with ripe mangoes. Flap pocket in front and a bottle holder on the side.", { featured: true, sizes: TOTE_WITH_BOTTLE_HOLDER }),
   tote("blue-toile", "Blue Toile", "Blue trees and palms on white, edged in striped piping.", { featured: true }),
   tote("mushroom", "Mushroom", "Green-capped mushrooms on cream, with green striped piping.", { featured: true }),
-  tote("tiger-stripe", "Tiger Stripe", "Tigers over orange and magenta stripes. Flap pocket in front and a side pocket for your bottle."),
-  tote("indigo-block", "Indigo Block", "An indigo and white floral print in the block-print style. Flap pocket in front and a side pocket for your bottle."),
+  tote("tiger-stripe", "Tiger Stripe", "Tigers over orange and magenta stripes. Flap pocket in front and a bottle holder on the side.", { sizes: TOTE_WITH_BOTTLE_HOLDER }),
+  tote("indigo-block", "Indigo Block", "An indigo and white floral print in the block-print style. Flap pocket in front and a bottle holder on the side.", { sizes: TOTE_WITH_BOTTLE_HOLDER }),
   tote("leopard-stripe", "Leopard Stripe", "Little leopards sitting on red and pink stripes, with red piping."),
   tote("little-hearts", "Little Hearts", "Black and white stripes scattered with small red hearts."),
-  tote("black-vine", "Black Vine", "Pink flowers and green vines on black. Flap pocket in front and a side pocket for your bottle."),
-  tote("olive-leopard", "Olive Leopard", "Pale leopards on olive green. Flap pocket in front and a side pocket for your bottle."),
-  tote("red-leopard", "Red Leopard", "Red animal print on a warm cream base. Flap pocket in front and a side pocket for your bottle."),
+  tote("black-vine", "Black Vine", "Pink flowers and green vines on black. Flap pocket in front and a bottle holder on the side.", { sizes: TOTE_WITH_BOTTLE_HOLDER }),
+  tote("olive-leopard", "Olive Leopard", "Pale leopards on olive green. Flap pocket in front and a bottle holder on the side.", { sizes: TOTE_WITH_BOTTLE_HOLDER }),
+  tote("red-leopard", "Red Leopard", "Red animal print on a warm cream base. Flap pocket in front and a bottle holder on the side.", { sizes: TOTE_WITH_BOTTLE_HOLDER }),
 ];
 
 export const categories = [

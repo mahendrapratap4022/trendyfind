@@ -60,7 +60,7 @@ function Drawer() {
               <img src={item.image} alt="" className="w-20 h-28 object-cover bg-mist shrink-0" />
               <div className="flex-1 min-w-0">
                 <p className="font-semibold">{item.name}</p>
-                <p className="text-mute text-sm">Size {item.size}</p>
+                <p className="text-mute text-sm">{item.size}</p>
                 <p className="mt-1">{rupees(item.price)}</p>
                 <div className="flex items-center mt-1 -ml-2">
                   <button onClick={() => updateQuantity(item.lineId, item.quantity - 1)} className="grid place-items-center w-9 h-9 hover:text-brand" aria-label={`One less ${item.name}`}>

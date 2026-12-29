@@ -4,7 +4,7 @@ import { messages } from "../lib/whatsapp";
 
 // TODO: add your exchange, return and delivery-time policy here.
 const sections = [
-  ["How to order", "Add pieces to your bag, fill in your address at checkout and send us the order on WhatsApp. We'll reply to confirm that your piece and size are available."],
+  ["How to order", "Add pieces to your bag, fill in your address at checkout and send us the order on WhatsApp. We'll reply to confirm that your piece is available."],
   ["Payment", onlinePaymentReady
     ? "Pay online through Razorpay at checkout, or order on WhatsApp and we'll share payment details there."
     : "We share payment details on WhatsApp after confirming your order. Nothing is charged on this website."],

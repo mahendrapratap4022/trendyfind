@@ -12,11 +12,12 @@ export default function ProductDetail() {
   const { id } = useParams();
   const { addItem } = useCart();
   const [imgIdx, setImgIdx] = useState(0);
-  const [size, setSize] = useState(null);
   const [qty, setQty] = useState(1);
   const [sizeError, setSizeError] = useState(false);
 
   const product = products.find((p) => p.id === id);
+  const onlySize = product?.sizes.length === 1 ? product.sizes[0] : null;
+  const [size, setSize] = useState(onlySize);
   if (!product) return <Navigate to="/shop" replace />;
 
   const category = categories.find((c) => c.key === product.category);
@@ -57,27 +58,31 @@ export default function ProductDetail() {
           </p>
           <p className="mt-5 leading-relaxed max-w-prose">{product.description}</p>
 
-          <fieldset className="mt-8">
-            <legend className="font-semibold mb-3">Size</legend>
-            <div className="flex flex-wrap gap-2">
-              {product.sizes.map((s) => (
-                <button
-                  key={s}
-                  onClick={() => {
-                    setSize(s);
-                    setSizeError(false);
-                  }}
-                  aria-pressed={size === s}
-                  className={`min-w-14 px-4 py-3 border font-medium transition-colors ${
-                    size === s ? "bg-ink border-ink text-white" : "border-[#8f8285] hover:border-ink"
-                  }`}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-            {sizeError && <p role="alert" className="text-brand mt-2">Choose a size first.</p>}
-          </fieldset>
+          {onlySize ? (
+            <p className="mt-8"><span className="font-semibold">Size:</span> {onlySize}</p>
+          ) : (
+            <fieldset className="mt-8">
+              <legend className="font-semibold mb-3">Size</legend>
+              <div className="flex flex-wrap gap-2">
+                {product.sizes.map((s) => (
+                  <button
+                    key={s}
+                    onClick={() => {
+                      setSize(s);
+                      setSizeError(false);
+                    }}
+                    aria-pressed={size === s}
+                    className={`min-w-14 px-4 py-3 border font-medium transition-colors ${
+                      size === s ? "bg-ink border-ink text-white" : "border-[#8f8285] hover:border-ink"
+                    }`}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+              {sizeError && <p role="alert" className="text-brand mt-2">Choose a size first.</p>}
+            </fieldset>
+          )}
 
           <div className="flex gap-3 mt-8">
             <div className="flex items-center border border-[#8f8285]">

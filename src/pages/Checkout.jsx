@@ -152,7 +152,7 @@ export default function Checkout() {
                 <img src={item.image} alt="" className="w-16 h-20 object-cover shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="font-medium">{item.name}</p>
-                  <p className="text-mute text-sm">Size {item.size}, qty {item.quantity}</p>
+                  <p className="text-mute text-sm">{item.size}, qty {item.quantity}</p>
                 </div>
                 <p>{rupees(item.price * item.quantity)}</p>
               </div>

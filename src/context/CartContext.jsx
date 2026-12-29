@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const CartContext = createContext(null);
-const STORAGE_KEY = "trendyfind_cart_v1";
+const STORAGE_KEY = "trendyfind_cart_v2";
 
 function loadCart() {
   try {
