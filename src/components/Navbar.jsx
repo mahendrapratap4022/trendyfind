@@ -34,7 +34,7 @@ export default function Navbar() {
             href={whatsappLink(messages.general())}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 h-8 px-3 bg-[#25D366] text-ink text-sm font-semibold hover:bg-[#1ebe5b] transition-colors"
+            className="inline-flex items-center gap-2 h-8 px-3 bg-[#25D366] text-white text-sm font-semibold hover:bg-[#1ebe5b] transition-colors"
           >
             <FaWhatsapp size={17} aria-hidden="true" /> WhatsApp
           </a>
