@@ -29,6 +29,7 @@ const tote = (slug, name, description, extra = {}) => ({
   type: "Printed tote bag",
   name: `${name} Tote`,
   description,
+  mrp: 1200, // shown crossed out; remove to hide
   price: 800,
   sizes: TOTE_SIZES,
   images: [`/products/${slug}-tote.webp`, `/products/${slug}-tote-detail.webp`],
