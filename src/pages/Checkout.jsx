@@ -166,7 +166,7 @@ export default function Checkout() {
             </div>
             <div className="flex justify-between font-semibold text-lg pt-2">
               <dt>Total</dt>
-              <dd>{rupees(total)}{site.shippingFee === null && " + shipping"}</dd>
+              <dd>{rupees(total)}</dd>
             </div>
           </dl>
         </section>

@@ -54,7 +54,7 @@ export default function ProductDetail() {
           <h1 className="font-display text-4xl sm:text-5xl">{product.name}</h1>
           <p className="text-mute mt-2">{product.type}</p>
           <p className="text-2xl font-semibold mt-5">
-            <Price product={product} /> <span className="text-base font-normal text-mute">+ shipping</span>
+            <Price product={product} />
           </p>
           <p className="mt-5 leading-relaxed max-w-prose">{product.description}</p>
 
