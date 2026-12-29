@@ -19,7 +19,7 @@ function Row({ title, category }) {
     <section className="wrap py-14 sm:py-20">
       <div className="flex items-baseline justify-between gap-4 mb-8">
         <h2 className="font-display text-3xl sm:text-4xl">{title}</h2>
-        <Link to={`/shop?category=${category}`} className="font-medium underline underline-offset-4 hover:text-brand shrink-0">
+        <Link to={`/shop/${category}`} className="font-medium underline underline-offset-4 hover:text-brand shrink-0">
           See all
         </Link>
       </div>
@@ -43,8 +43,8 @@ export default function Home() {
             won't lose in a crowd.
           </p>
           <div className="flex flex-wrap gap-3 mt-8">
-            <Link to="/shop?category=jackets" className="btn bg-white text-brand hover:bg-mist">Shop jackets</Link>
-            <Link to="/shop?category=bags" className="btn border border-white hover:bg-white hover:text-brand">Shop bags</Link>
+            <Link to="/shop/jackets" className="btn bg-white text-brand hover:bg-mist">Shop jackets</Link>
+            <Link to="/shop/bags" className="btn border border-white hover:bg-white hover:text-brand">Shop bags</Link>
           </div>
         </div>
         <div className="grid grid-cols-4">

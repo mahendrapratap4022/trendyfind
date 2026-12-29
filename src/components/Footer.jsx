@@ -20,7 +20,7 @@ export default function Footer() {
         <ul className="space-y-2.5">
           {categories.map((c) => (
             <li key={c.key}>
-              <Link to={`/shop?category=${c.key}`} className="hover:underline underline-offset-4">{c.label}</Link>
+              <Link to={`/shop/${c.key}`} className="hover:underline underline-offset-4">{c.label}</Link>
             </li>
           ))}
           <li><Link to="/about" className="hover:underline underline-offset-4">About</Link></li>

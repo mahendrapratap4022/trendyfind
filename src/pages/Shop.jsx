@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
+import NotFound from "./NotFound";
 import ProductCard from "../components/ProductCard";
 import WhatsAppButton from "../components/WhatsAppButton";
 import products, { categories } from "../data/products";
@@ -8,9 +9,15 @@ import { messages } from "../lib/whatsapp";
 const tabs = [{ key: "all", label: "Everything" }, ...categories];
 
 export default function Shop() {
-  const [params, setParams] = useSearchParams();
+  const { category } = useParams();
+  const [params] = useSearchParams();
   const [sort, setSort] = useState("featured");
-  const active = tabs.find((t) => t.key === params.get("category")) ?? tabs[0];
+  const active = tabs.find((t) => t.key === (category ?? "all"));
+
+  // Old links looked like /shop?category=bags
+  const old = params.get("category");
+  if (!category && categories.some((c) => c.key === old)) return <Navigate to={`/shop/${old}`} replace />;
+  if (!active) return <NotFound />;
 
   const list = products.filter((p) => active.key === "all" || p.category === active.key);
   if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
@@ -23,16 +30,16 @@ export default function Shop() {
       <div className="flex flex-wrap items-center justify-between gap-4 mt-8 mb-10">
         <div className="flex flex-wrap gap-2">
           {tabs.map((t) => (
-            <button
+            <Link
               key={t.key}
-              onClick={() => setParams(t.key === "all" ? {} : { category: t.key })}
-              aria-pressed={active.key === t.key}
+              to={t.key === "all" ? "/shop" : `/shop/${t.key}`}
+              aria-current={active.key === t.key ? "page" : undefined}
               className={`px-4 py-2.5 font-medium border transition-colors ${
                 active.key === t.key ? "bg-brand border-brand text-white" : "border-line hover:border-ink"
               }`}
             >
               {t.label}
-            </button>
+            </Link>
           ))}
         </div>
         {list.length > 1 && (

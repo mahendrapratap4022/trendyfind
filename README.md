@@ -7,8 +7,10 @@ Storefront for trendyfind.co. React, Vite and Tailwind CSS. Based on the structu
     npm run dev      # http://localhost:5173
     npm run build    # static site in dist/
 
-The site uses clean URLs such as `/product/coral-reef-jacket`. Set your host to serve
-`index.html` for unknown paths, or refreshed and shared product links will show a 404.
+The build writes a real HTML page for every product and category, plus `sitemap.xml`,
+`robots.txt` and `404.html`. Titles and descriptions are in `src/lib/seo.js`.
+
+Each product also needs a sharing photo at `public/og/<product-id>.jpg`.
 
 ## What to edit
 

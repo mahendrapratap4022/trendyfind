@@ -30,11 +30,11 @@ export default function ProductDetail() {
 
   return (
     <div className="wrap pt-6 sm:pt-10 pb-24">
-      <Link to={`/shop?category=${category.key}`} className="text-mute hover:text-brand">← {category.label}</Link>
+      <Link to={`/shop/${category.key}`} className="text-mute hover:text-brand">← {category.label}</Link>
 
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 mt-5">
         <div>
-          <img src={product.images[imgIdx]} alt={product.name} className="w-full aspect-[3/4] object-cover bg-mist" />
+          <img src={product.images[imgIdx]} alt={`${product.name}, ${product.type}`} fetchPriority="high" className="w-full aspect-[3/4] object-cover bg-mist" />
           <div className="flex gap-3 mt-3">
             {product.images.map((img, i) => (
               <button

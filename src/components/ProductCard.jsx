@@ -6,7 +6,7 @@ export default function ProductCard({ product }) {
   return (
     <Link to={`/product/${product.id}`} className="group block">
       <div className="relative aspect-[3/4] bg-mist overflow-hidden">
-        <img src={front} alt={product.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+        <img src={front} alt={`${product.name}, ${product.type}`} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
         {detail && (
           <img
             src={detail}

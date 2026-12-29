@@ -10,15 +10,14 @@ import { messages, whatsappLink } from "../lib/whatsapp";
 
 const links = [
   { to: "/shop", label: "Shop all" },
-  ...categories.map((c) => ({ to: `/shop?category=${c.key}`, label: c.label })),
+  ...categories.map((c) => ({ to: `/shop/${c.key}`, label: c.label })),
   { to: "/about", label: "About" },
 ];
 
 export default function Navbar() {
   const { count, setIsCartOpen } = useCart();
   const [open, setOpen] = useState(false);
-  const { pathname, search } = useLocation();
-  const current = pathname + search;
+  const { pathname: current } = useLocation();
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-line">
